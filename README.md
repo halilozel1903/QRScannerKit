@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/QRScannerKit/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/QRScannerKit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS%20%C2%B7%20iPadOS-17%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS and iPadOS 17+">
   <img src="https://img.shields.io/badge/VisionKit-DataScanner-296BFF" alt="VisionKit DataScanner">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
@@ -24,7 +24,7 @@ Button("Scan") { isScanning = true }
 
 ## Screenshots
 
-Captured from the example app on iOS 26 simulators by CI. The simulator has no camera, so a drawing of a café table stands in for the camera picture; everything on top of it is the real scanner.
+Captured from the example app on iOS 27 simulators by CI. The simulator has no camera, so a drawing of a café table stands in for the camera picture; everything on top of it is the real scanner.
 
 | Scanning | Wi-Fi result | Camera access denied |
 | :---: | :---: | :---: |
@@ -47,7 +47,7 @@ On iPad the viewfinder keeps a sensible size and the controls follow the safe ar
 - **Duplicate suppression**: the same code is delivered once, then ignored for `duplicateInterval` seconds (2 by default) by a tested `DuplicateFilter`.
 - **16 symbologies**: QR, Micro QR, Aztec, Data Matrix, PDF417, MicroPDF417, Code 39/93/128, EAN-8, EAN-13, UPC-E, ITF-14, Interleaved 2 of 5, Codabar and GS1 DataBar, mapped to Vision and AVFoundation for you.
 - **Preview scanner**: `PreviewScanner` shows a still image instead of the camera, fakes permission states and can "find" codes on a timer, for previews, UI tests, screenshots and the simulator.
-- **Liquid Glass** buttons on iOS 26, materials on iOS 17. **Swift 6 strict concurrency**, zero dependencies, tested with Swift Testing.
+- **Liquid Glass** buttons on iOS 26+, materials on iOS 17. **Swift 6 strict concurrency**, zero dependencies, tested with Swift Testing.
 
 ## Installation
 
@@ -61,7 +61,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/QRScannerKit", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/QRScannerKit", from: "1.1.0")
 ]
 ```
 
@@ -261,7 +261,7 @@ Launch it with `-screenshot scanning`, `-screenshot result` or `-screenshot perm
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+, iPadOS 17+ (Liquid Glass automatically on 26+)
 - A camera; VisionKit's data scanner needs an A12 Bionic or later, older devices use AVFoundation
 - macOS 14+ builds the parsing, geometry and photo scanning core (for `swift test`), not the camera views
